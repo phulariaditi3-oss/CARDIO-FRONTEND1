@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict - CardioAI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="dashboard.html" class="navbar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+                </svg>
+                CardioAI
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <select id="language-select" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <button class="btn btn-outline" id="themeToggle">Toggle Theme</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a href="predict.html" class="sidebar-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <span data-i18n="nav_predict">Predict</span>
+                </a>
+                <a href="history.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span data-i18n="nav_history">History</span>
+                </a>
+                <a href="profile.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span data-i18n="nav_profile">Profile</span>
+                </a>
+                <a href="#" class="sidebar-link text-danger" id="logoutBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span data-i18n="nav_logout">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 class="mb-2" data-i18n="predict_title">Heart Disease Risk Assessment</h2>
+            <p class="text-muted mb-4" data-i18n="predict_subtitle">Please fill in the medical parameters below</p>
+            
+            <div id="formSection">
+                <form id="predictForm" class="card">
+                    <div class="grid grid-cols-2">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="full_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age</label>
+                            <input type="number" id="age" class="form-control" required min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select id="sex" class="form-control" required>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Chest Pain Type (0-3)</label>
+                            <select id="cp" class="form-control" required>
+                                <option value="0">0: Typical Angina</option>
+                                <option value="1">1: Atypical Angina</option>
+                                <option value="2">2: Non-anginal Pain</option>
+                                <option value="3">3: Asymptomatic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Resting Blood Pressure (mm Hg)</label>
+                            <input type="number" id="trestbps" class="form-control" required min="50" max="250">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cholesterol (mg/dl)</label>
+                            <input type="number" id="chol" class="form-control" required min="50" max="600">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fasting Blood Sugar > 120 mg/dl</label>
+                            <select id="fbs" class="form-control" required>
+                                <option value="0">False</option>
+                                <option value="1">True</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Resting ECG Results (0-2)</label>
+                            <select id="restecg" class="form-control" required>
+                                <option value="0">0: Normal</option>
+                                <option value="1">1: ST-T Wave Abnormality</option>
+                                <option value="2">2: Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Maximum Heart Rate Achieved</label>
+                            <input type="number" id="thalach" class="form-control" required min="50" max="250">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Exercise Induced Angina</label>
+                            <select id="exang" class="form-control" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ST Depression Induced by Exercise (Oldpeak)</label>
+                            <input type="number" step="0.1" id="oldpeak" class="form-control" required min="0" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Slope of Peak Exercise ST Segment (0-2)</label>
+                            <select id="slope" class="form-control" required>
+                                <option value="0">0: Upsloping</option>
+                                <option value="1">1: Flat</option>
+                                <option value="2">2: Downsloping</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Number of Major Vessels Colored by Flourosopy (0-3)</label>
+                            <input type="number" id="ca" class="form-control" required min="0" max="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Thalassemia (0-3)</label>
+                            <select id="thal" class="form-control" required>
+                                <option value="0">0: Normal</option>
+                                <option value="1">1: Fixed Defect</option>
+                                <option value="2">2: Reversable Defect</option>
+                                <option value="3">3: Unknown</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" data-i18n="predict_btn">Generate Prediction</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="resultSection" class="d-none">
+                <div class="grid grid-cols-1">
+                    <div class="card text-center" id="riskCard">
+                        <h2 class="mb-2">Prediction Result</h2>
+                        <div id="riskLevel" style="font-size: 3rem; font-weight: 700;">-</div>
+                        <div class="text-muted mb-4">Confidence Score: <span id="confidenceScore">-</span>%</div>
+                        <button class="btn btn-primary mb-3" id="downloadReportBtn" data-i18n="download_report">Download PDF Report</button>
+                        <button class="btn btn-outline mb-3" id="newPredictionBtn">New Prediction</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-3">AI Explanation</h3>
+                        <ul id="aiExplanation" style="padding-left: 1.5rem; line-height: 1.8;"></ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="mb-3">Personalized Recommendations</h3>
+                        <ul id="recommendationsList" style="padding-left: 1.5rem; line-height: 1.8;"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/predict.js"></script>
+</body>
+</html>
